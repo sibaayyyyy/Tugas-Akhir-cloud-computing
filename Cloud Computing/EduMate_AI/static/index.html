@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduMate AI — Ruang Belajar</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">E<span>✦</span></div><div><strong>EduMate<span> AI</span></strong><small>Ruang belajar mahasiswa</small></div></div>
+  <p class="nav-label">RUANG KERJA</p>
+  <nav aria-label="Fitur AI">
+    <button class="nav-item active" data-view="chat"><span class="nav-icon">◈</span> Chatbot AI</button>
+    <button class="nav-item" data-view="ocr"><span class="nav-icon">▧</span> Image to Text</button>
+    <button class="nav-item" data-view="audio"><span class="nav-icon">♫</span> Text to Audio</button>
+    <button class="nav-item" data-view="translate"><span class="nav-icon">文</span> Translate</button>
+  </nav>
+  <div class="side-bottom">
+    <div class="connection"><span id="status-dot" class="dot"></span><div><strong id="api-status">Memeriksa konfigurasi...</strong><small id="api-model"></small></div></div>
+    <button class="text-button" id="refresh-status">Periksa ulang</button>
+    <p>Tugas Akhir Proyek CC 2026</p>
+  </div>
+</aside>
+<main>
+  <header class="top"><div><small>ASISTEN PEMBELAJARAN</small><h1 id="page-title">Chatbot AI</h1></div><span class="local-label">● Aplikasi lokal</span></header>
+  <div id="config-alert" class="warning" hidden>API key belum diatur. Buka file <code>.env</code> di VS Code, isi GEMINI_API_KEY, lalu klik Periksa ulang. Fitur Text to Audio tetap bisa digunakan.</div>
+  <section id="view-chat" class="view">
+    <div class="hero"><div><p class="eyebrow">BELAJAR DENGAN AI</p><h2>Belajar lebih mudah,<br>pahami lebih dalam.</h2><p>Tanyakan konsep, minta contoh soal, atau diskusikan materi kuliah.</p></div><div class="orb" aria-hidden="true"><span>✦</span></div></div>
+    <div class="panel chat-panel">
+      <div class="panel-top"><div><h3>Diskusi belajar</h3><p>Asisten berbasis Gemini</p></div><button id="reset-chat" class="secondary">Chat baru</button></div>
+      <div id="messages" class="messages" role="log" aria-live="polite">
+        <div id="chat-empty" class="empty"><div class="empty-icon">✦</div><h3>Apa yang ingin kamu pelajari?</h3><p>Pilih salah satu pertanyaan untuk memulai.</p><div class="suggestions">
+          <button class="suggestion">Jelaskan konsep dasar manajemen proyek.</button>
+          <button class="suggestion">Apa itu metode Critical Path Method?</button>
+          <button class="suggestion">Buat contoh soal sederhana tentang beton.</button>
+        </div></div>
+      </div>
+      <p id="chat-error" class="feedback error" role="alert"></p>
+      <form id="chat-form" class="composer">
+        <label class="sr-only" for="chat-input">Pertanyaan</label>
+        <textarea id="chat-input" placeholder="Tulis pertanyaanmu..." rows="2" maxlength="8000" required></textarea><button id="send-chat" class="primary" type="submit">Kirim <span>↑</span></button>
+      </form>
+      <p class="hint">Jawaban AI dapat keliru. Periksa kembali informasi penting. Percakapan hanya tersimpan selama halaman terbuka.</p>
+    </div>
+  </section>
+  <section id="view-ocr" class="view" hidden>
+    <div class="intro"><h2>Baca catatan dalam sekali unggah.</h2><p>Ubah foto materi atau tulisan menjadi teks yang dapat diedit.</p></div>
+    <div class="two-col"><div class="panel tool-panel">
+      <h3>Gambar sumber</h3><p class="muted">JPG, PNG, WebP · Maks. 5 MB</p>
+      <label class="dropzone" for="image-file"><span class="upload-icon">▧</span><strong>Pilih gambar</strong><small>Klik untuk membuka file</small></label>
+      <input id="image-file" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp">
+      <p id="file-name" class="muted"></p><img id="image-preview" alt="Pratinjau gambar yang dipilih" hidden>
+      <p id="ocr-error" class="feedback error" role="alert"></p><button class="primary wide" id="extract" disabled>Baca teks dari gambar</button>
+      <p class="hint">Gambar dikirim ke Gemini untuk diproses. Hindari data sensitif.</p>
+    </div><div class="panel tool-panel"><h3>Hasil transkripsi</h3><label class="sr-only" for="ocr-result">Hasil transkripsi</label><textarea id="ocr-result" rows="12" placeholder="Hasil pembacaan muncul di sini..." maxlength="24000"></textarea><div class="button-row"><button class="secondary" id="copy-ocr">Salin</button><button class="secondary" id="download-ocr">Unduh TXT</button><button class="primary" id="speak-ocr">Bacakan</button></div><button class="text-button" id="chat-ocr">Gunakan sebagai pertanyaan chatbot →</button><p id="ocr-status" class="feedback" role="status"></p></div></div>
+  </section>
+  <section id="view-audio" class="view" hidden>
+    <div class="intro"><h2>Dengarkan materi belajarmu.</h2><p>Ubah teks menjadi suara, dan atur bahasa serta kecepatan pembacaan.</p></div>
+    <div class="panel tool-panel audio-panel"><label for="audio-input"><strong>Teks yang akan dibacakan</strong></label><textarea id="audio-input" rows="10" maxlength="24000" placeholder="Masukkan teks atau gunakan jawaban dari chatbot..."></textarea>
+    <div class="two-col settings"><div><label for="audio-lang">Bahasa suara</label><select id="audio-lang"><option value="id-ID">Indonesia</option><option value="en-US">Inggris (AS)</option><option value="ja-JP">Jepang</option><option value="ko-KR">Korea</option><option value="zh-CN">Mandarin</option><option value="ar-SA">Arab</option><option value="fr-FR">Prancis</option><option value="de-DE">Jerman</option></select></div><div><label for="audio-speed">Kecepatan: <span id="speed-label">1.0×</span></label><input id="audio-speed" type="range" min="0.6" max="1.5" step="0.1" value="1"></div></div>
+    <div class="button-row"><button id="play-audio" class="primary">▶ Putar suara</button><button id="pause-audio" class="secondary" disabled>Jeda</button><button id="stop-audio" class="secondary" disabled>Berhenti</button></div><p id="audio-status" class="feedback" role="status"></p><p class="hint">Memakai suara yang disediakan browser atau sistem operasi. Fitur ini tidak menghasilkan file MP3.</p></div>
+  </section>
+  <section id="view-translate" class="view" hidden>
+    <div class="intro"><h2>Pahami materi lintas bahasa.</h2><p>Terjemahkan teks dari berbagai bahasa dengan mempertahankan konteksnya.</p></div>
+    <div class="two-col"><div class="panel tool-panel"><label for="translate-input"><strong>Teks sumber</strong></label><textarea id="translate-input" rows="10" maxlength="8000" placeholder="Ketik atau tempel teks..."></textarea><label for="target-lang">Bahasa tujuan</label><select id="target-lang"><option>Inggris</option><option>Indonesia</option><option>Jepang</option><option>Korea</option><option>Mandarin</option><option>Arab</option><option>Prancis</option><option>Jerman</option></select><button class="primary wide" id="translate-action">Terjemahkan</button><p id="translate-error" class="feedback error" role="alert"></p></div><div class="panel tool-panel"><label for="translate-result"><strong>Hasil terjemahan</strong></label><textarea id="translate-result" rows="12" readonly placeholder="Terjemahan muncul di sini..."></textarea><div class="button-row"><button class="secondary" id="copy-translate">Salin</button><button class="primary" id="speak-translate">Bacakan</button></div><p id="translate-status" class="feedback" role="status"></p></div></div>
+  </section>
+</main>
+</div>
+</body>
+</html>

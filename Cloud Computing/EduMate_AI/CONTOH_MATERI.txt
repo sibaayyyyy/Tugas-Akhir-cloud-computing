@@ -1,0 +1,12 @@
+CONTOH MATERI MANAJEMEN PROYEK
+
+Critical Path Method (CPM) merupakan metode penjadwalan untuk mengidentifikasi rangkaian aktivitas yang menentukan durasi penyelesaian proyek.
+
+Contoh kegiatan:
+A. Persiapan: 2 hari
+B. Pekerjaan pondasi: 5 hari
+C. Pekerjaan struktur: 7 hari
+
+Jika ketiga aktivitas dilakukan berurutan, total durasinya adalah 14 hari.
+
+Gunakan teks ini untuk percobaan chatbot, text to audio dan translate. Untuk image to text, screenshot bagian materi ini dan simpan sebagai PNG atau JPG.
